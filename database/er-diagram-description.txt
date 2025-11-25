@@ -1,0 +1,190 @@
+ER DIAGRAM DESCRIPTION - PET ADOPTION SYSTEM
+
+==============================================================================
+ENTITIES AND ATTRIBUTES
+==============================================================================
+
+1. SHELTERS
+   - shelter_id (PK) : INT
+   - name : VARCHAR(100)
+   - address : VARCHAR(255)
+   - city : VARCHAR(50)
+   - state : VARCHAR(50)
+   - zip_code : VARCHAR(10)
+   - phone : VARCHAR(15)
+   - email : VARCHAR(100) [UNIQUE]
+   - capacity : INT
+   - registration_date : TIMESTAMP
+
+2. USERS
+   - user_id (PK) : INT
+   - first_name : VARCHAR(50)
+   - last_name : VARCHAR(50)
+   - email : VARCHAR(100) [UNIQUE]
+   - phone : VARCHAR(15)
+   - address : VARCHAR(255)
+   - city : VARCHAR(50)
+   - state : VARCHAR(50)
+   - zip_code : VARCHAR(10)
+   - registration_date : TIMESTAMP
+
+3. PETS
+   - pet_id (PK) : INT
+   - name : VARCHAR(50)
+   - species : VARCHAR(30)
+   - breed : VARCHAR(50)
+   - age : INT
+   - gender : VARCHAR(10)
+   - size : VARCHAR(20)
+   - color : VARCHAR(30)
+   - description : TEXT
+   - adoption_status : VARCHAR(20) [Available/Pending/Adopted]
+   - shelter_id (FK) : INT
+   - date_added : TIMESTAMP
+
+4. APPLICATIONS
+   - application_id (PK) : INT
+   - user_id (FK) : INT
+   - pet_id (FK) : INT
+   - application_date : TIMESTAMP
+   - status : VARCHAR(20) [Pending/Approved/Rejected]
+   - message : TEXT
+   - reviewed_date : TIMESTAMP
+
+5. INTERACTIONS
+   - interaction_id (PK) : INT
+   - user_id (FK) : INT
+   - pet_id (FK) : INT
+   - interaction_type : VARCHAR(30) [View/Favorite/Inquiry/Visit]
+   - interaction_date : TIMESTAMP
+   - notes : TEXT
+
+==============================================================================
+RELATIONSHIPS
+==============================================================================
+
+1. SHELTERS ----< PETS
+   Relationship: ONE-TO-MANY
+   Description: One shelter can have many pets
+   - shelter_id in PETS references shelter_id in SHELTERS
+   - A shelter can house multiple pets
+   - Each pet belongs to exactly one shelter
+   - ON DELETE CASCADE: If shelter is deleted, all its pets are deleted
+
+2. USERS ----< APPLICATIONS
+   Relationship: ONE-TO-MANY
+   Description: One user can submit many applications
+   - user_id in APPLICATIONS references user_id in USERS
+   - A user can apply for multiple pets
+   - Each application is submitted by exactly one user
+   - ON DELETE CASCADE: If user is deleted, all their applications are deleted
+
+3. PETS ----< APPLICATIONS
+   Relationship: ONE-TO-MANY
+   Description: One pet can have many applications
+   - pet_id in APPLICATIONS references pet_id in PETS
+   - A pet can receive multiple adoption applications
+   - Each application is for exactly one pet
+   - ON DELETE CASCADE: If pet is deleted, all its applications are deleted
+
+4. USERS ----< INTERACTIONS
+   Relationship: ONE-TO-MANY
+   Description: One user can have many interactions
+   - user_id in INTERACTIONS references user_id in USERS
+   - A user can interact with multiple pets
+   - Each interaction is performed by exactly one user
+   - ON DELETE CASCADE: If user is deleted, all their interactions are deleted
+
+5. PETS ----< INTERACTIONS
+   Relationship: ONE-TO-MANY
+   Description: One pet can have many interactions
+   - pet_id in INTERACTIONS references pet_id in PETS
+   - A pet can have interactions with multiple users
+   - Each interaction involves exactly one pet
+   - ON DELETE CASCADE: If pet is deleted, all its interactions are deleted
+
+==============================================================================
+CARDINALITY SUMMARY
+==============================================================================
+
+SHELTERS (1) -------- (M) PETS
+   A shelter can have 0 or more pets
+   A pet must belong to exactly 1 shelter
+
+USERS (1) -------- (M) APPLICATIONS
+   A user can submit 0 or more applications
+   An application must be submitted by exactly 1 user
+
+PETS (1) -------- (M) APPLICATIONS
+   A pet can have 0 or more applications
+   An application must be for exactly 1 pet
+
+USERS (1) -------- (M) INTERACTIONS
+   A user can have 0 or more interactions
+   An interaction must involve exactly 1 user
+
+PETS (1) -------- (M) INTERACTIONS
+   A pet can have 0 or more interactions
+   An interaction must involve exactly 1 pet
+
+==============================================================================
+CONSTRAINTS
+==============================================================================
+
+1. PRIMARY KEYS
+   - Each table has an auto-incrementing integer primary key
+   - Ensures unique identification of each record
+
+2. FOREIGN KEYS
+   - shelter_id in PETS references SHELTERS
+   - user_id in APPLICATIONS references USERS
+   - pet_id in APPLICATIONS references PETS
+   - user_id in INTERACTIONS references USERS
+   - pet_id in INTERACTIONS references PETS
+   - All with ON DELETE CASCADE for referential integrity
+
+3. UNIQUE CONSTRAINTS
+   - email in SHELTERS (unique)
+   - email in USERS (unique)
+
+4. NOT NULL CONSTRAINTS
+   - All essential fields marked as NOT NULL
+   - Ensures data completeness
+
+5. CHECK CONSTRAINTS
+   - adoption_status in PETS: 'Available', 'Pending', 'Adopted'
+   - gender in PETS: 'Male', 'Female', 'Unknown'
+   - age in PETS: >= 0
+   - status in APPLICATIONS: 'Pending', 'Approved', 'Rejected'
+   - interaction_type in INTERACTIONS: 'View', 'Favorite', 'Inquiry', 'Visit'
+
+6. DEFAULT VALUES
+   - adoption_status: 'Available'
+   - application status: 'Pending'
+   - Timestamps default to CURRENT_TIMESTAMP
+
+==============================================================================
+INDEXES
+==============================================================================
+
+Performance optimization indexes on:
+- pets(adoption_status)
+- pets(shelter_id)
+- applications(user_id)
+- applications(pet_id)
+- applications(status)
+- interactions(user_id)
+- interactions(pet_id)
+
+==============================================================================
+BUSINESS RULES
+==============================================================================
+
+1. A pet can only be adopted once (adoption_status changes to 'Adopted')
+2. Users must be registered before submitting applications
+3. Applications can be in one of three states: Pending, Approved, Rejected
+4. Only one application per pet can be approved
+5. Shelters must have a capacity limit
+6. Pet age must be non-negative
+7. All contact emails must be unique
+8. Interactions track user engagement with pets
