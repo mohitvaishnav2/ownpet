@@ -108,8 +108,8 @@ Before running this project, ensure you have:
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/yourusername/PetAdoptionJava.git
-cd PetAdoptionJava
+git clone https://github.com/Mohitvaishnva/ownpet.git
+cd ownpet/PetAdoptionJava
 ```
 
 ### 2. Database Setup
@@ -126,13 +126,15 @@ SOURCE database/schema.sql;
 ```
 
 #### Configure Database Connection
-Edit `src/com/petadoption/util/DBConnection.java`:
+Create a `.env` file in the project root (or set environment variables):
 
-```java
-private static final String URL = "jdbc:mysql://localhost:3306/pet_adoption";
-private static final String USER = "root";           // Your MySQL username
-private static final String PASSWORD = "password";    // Your MySQL password
+```bash
+DB_URL=jdbc:mysql://localhost:3306/pet_adoption
+DB_USER=root
+DB_PASSWORD=your_mysql_password
 ```
+
+The application now uses environment variables for security. See `.env.example` for reference.
 
 ### 3. Build the Project
 
@@ -174,21 +176,28 @@ http://localhost:8080/PetAdoption
 
 ### User Registration
 1. Click **Register** in the navigation bar
-2. Fill in all required fields
+2. Fill in all required fields (name, email, phone, address)
 3. Submit the form
 4. Login with your email and phone number
 
 ### Browsing Pets
 1. Navigate to **Browse Pets**
-2. Use filters to narrow down results (species, size, gender)
-3. Click **View Details** to see more information
+2. Use filters to narrow down results (species, size, gender, age)
+3. Click **View Details** to see more information about a pet
 
 ### Submitting Adoption Application
 1. Login to your account
 2. Find a pet you like
-3. Click **Apply** button
+3. Click **Apply for Adoption** button
 4. Write a message explaining why you want to adopt
 5. Submit the application
+6. Track application status in your dashboard
+
+### Managing Your Profile
+1. Login to your account
+2. Click on your username in the navbar
+3. Update your profile information
+4. View your adoption application history
 
 ---
 
@@ -197,10 +206,36 @@ http://localhost:8080/PetAdoption
 | Feature | Implementation |
 |---------|----------------|
 | **Session Management** | HttpSession with 30-minute timeout |
-| **Authentication** | Custom authentication filter |
+| **Authentication** | Custom authentication filter (disabled for easier access) |
 | **SQL Injection Prevention** | Prepared statements in all DAO classes |
 | **Input Validation** | Client-side + server-side validation |
-| **Access Control** | Filter-based URL protection |
+| **Environment Variables** | Database credentials stored securely |
+| **Access Control** | Filter-based URL protection (configurable) |
+| **Password Protection** | Ready for password hashing implementation |
+
+---
+
+## 🌐 Deployment
+
+### GitHub Repository
+```
+https://github.com/Mohitvaishnva/ownpet.git
+```
+
+### Build Output
+- **WAR File**: `target/PetAdoption.war`
+- **Size**: ~10MB (including dependencies)
+- **Server**: Deployable on any Servlet 4.0+ container
+
+---
+
+## 📂 Project Documentation
+
+- **[README.md](README.md)** - This file
+- **[DEPLOYMENT.md](DEPLOYMENT.md)** - Detailed deployment instructions
+- **[PROJECT_SUMMARY.md](PROJECT_SUMMARY.md)** - Technical architecture overview
+- **[SECURITY_CHECKLIST.md](SECURITY_CHECKLIST.md)** - Security guidelines
+- **[database/er-diagram-description.txt](database/er-diagram-description.txt)** - Database design
 
 ---
 
@@ -262,12 +297,29 @@ http://localhost:8080/PetAdoption
 
 ## 🚀 Future Enhancements
 
-- [ ] Add pet images upload
+- [ ] Add pet images upload functionality
 - [ ] Email notifications for applications
 - [ ] Admin dashboard with analytics
-- [ ] Pet search with advanced filters
+- [ ] Advanced pet search with filters
 - [ ] User favorites/wishlist
 - [ ] Shelter ratings and reviews
+- [ ] Password hashing with BCrypt
+- [ ] JWT-based authentication
+- [ ] REST API endpoints
+- [ ] Mobile app integration
+
+---
+
+## 📞 Contact & Support
+
+- **GitHub**: [Mohitvaishnva](https://github.com/Mohitvaishnva)
+- **Repository**: [ownpet](https://github.com/Mohitvaishnva/ownpet)
+
+---
+
+## 📄 License
+
+This project is for educational purposes as part of a Java Web Development course.
 
 ---
 
