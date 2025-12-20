@@ -46,6 +46,11 @@ public class UserService {
         return userDAO.insert(user);
     }
 
+    // Alias for servlet usage
+    public int addUser(User user) {
+        return registerUser(user);
+    }
+
     public boolean updateUser(User user) {
         if (user == null || user.getUserId() <= 0) {
             System.err.println("Invalid user");

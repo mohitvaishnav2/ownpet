@@ -195,4 +195,18 @@ public class ApplicationService {
                 status.equalsIgnoreCase("Approved") || 
                 status.equalsIgnoreCase("Rejected"));
     }
+
+    // Get all applications by a specific user
+    public List<Application> getApplicationsByUserId(Integer userId) {
+        if (userId == null || userId <= 0) {
+            System.err.println("Invalid user ID");
+            return List.of(); // Return empty list
+        }
+        return applicationDAO.getByUser(userId);
+    }
+
+    // Add a new application (alias for submitApplication for compatibility)
+    public int addApplication(Application application) {
+        return submitApplication(application);
+    }
 }

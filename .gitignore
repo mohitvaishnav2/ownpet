@@ -8,3 +8,15 @@ bin/
 .DS_Store
 target/
 *.log
+
+# Environment variables (sensitive data)
+.env
+*.env
+!.env.example
+
+# Database
+*.db
+
+# Credentials and secrets
+**/secrets/
+**/credentials/

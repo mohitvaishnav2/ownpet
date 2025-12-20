@@ -5,9 +5,13 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBConnection {
-    private static final String URL = "jdbc:mysql://localhost:3306/pet_adoption";
-    private static final String USER = "root";
-    private static final String PASSWORD = "password";
+    // Use environment variables or change these before deployment
+    private static final String URL = System.getenv("DB_URL") != null ? 
+        System.getenv("DB_URL") : "jdbc:mysql://localhost:3306/pet_adoption";
+    private static final String USER = System.getenv("DB_USER") != null ? 
+        System.getenv("DB_USER") : "root";
+    private static final String PASSWORD = System.getenv("DB_PASSWORD") != null ? 
+        System.getenv("DB_PASSWORD") : "your_password_here";
     private static final String DRIVER = "com.mysql.cj.jdbc.Driver";
 
     static {
